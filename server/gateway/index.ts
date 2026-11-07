@@ -4,6 +4,7 @@ import cors from '@koa/cors'
 import Koa from 'koa'
 import Router from 'koa-router'
 
+import { attachAgentApi } from '@/agent/netServer'
 import logger from '@/logger'
 import type { Pipeline } from '@/pipeline/Pipeline'
 import type { PlatformId } from '@/platforms/registry'
@@ -71,6 +72,9 @@ export function createGateway (pipeline: Pipeline): Koa {
 
   // webui / SSE
   attachWebUi(app)
+
+  // agent / SSE
+  attachAgentApi(app)
 
   return app
 }

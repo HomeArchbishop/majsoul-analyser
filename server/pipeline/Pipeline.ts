@@ -1,5 +1,6 @@
 import structuredClone from '@ungap/structured-clone'
 
+import Agent from '@/agent'
 import { applyEvent } from '@/board/applyEvent'
 import { Game } from '@/board/Game'
 import logger from '@/logger'
@@ -58,6 +59,7 @@ export class Pipeline {
 
     this.applyEvents(mjaiEventList, platform)
     UI.publishBoard(this.game, this.platformId)
+    Agent.publishEvents(mjaiEventList)
 
     if (this.game?.rounds[this.game.roundPointer] === undefined) { return }
     if (actionCandidateList.length === 0) { return }
@@ -69,6 +71,7 @@ export class Pipeline {
     UI.print('analysing actions', mjaiActionList)
     const { choice: actionChoice, info, scores } = await this.analyser.analyseActions(mjaiActionList, round)
     UI.publishAnalysis(mjaiActionList, actionChoice, info ?? '', scores)
+    Agent.publishAnalysis(mjaiActionList, actionChoice, info ?? '', scores)
     UI.print('choice: ', JSON.stringify(structuredClone(actionChoice)), ' | ', info)
     logger.info('<inbound> Analyser end')
     logger.info(`<inbound> Done (${platformId}#${traceId})`)

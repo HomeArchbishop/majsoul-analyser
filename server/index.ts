@@ -26,6 +26,7 @@ try {
     UI.clear()
     UI.print(`All modules loaded. Service started at port: ${port}`)
     UI.print(`Web UI: http://localhost:${port}/ (build with \`bun run build:web\` first)`)
+    UI.print(`Agent SSE: http://localhost:${port}/agent/events`)
     logger.info(`<server-base> Server started at port ${port}`)
   })
 } catch (err) {
